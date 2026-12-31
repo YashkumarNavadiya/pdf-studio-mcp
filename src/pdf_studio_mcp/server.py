@@ -455,6 +455,8 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     method = req.get("method")
     if method == "notifications/initialized":
         return None
+    if method == "ping":
+        return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
         return {
             "jsonrpc": "2.0",
