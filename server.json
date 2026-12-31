@@ -15,7 +15,15 @@
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "PDF_STUDIO_MCP_ALLOWED_ROOTS",
+          "description": "Configuration value for PDF_STUDIO_MCP_ALLOWED_ROOTS",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
     }
   ]
 }

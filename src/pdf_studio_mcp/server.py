@@ -22,57 +22,131 @@ COMPRESS_PRESETS = {
 }
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("pdf_status", "Check local PDF engines (gs, pdfunite, pdfseparate, pdftoppm, pdftotext, pdfinfo, magick, libreoffice)", {}),
-    _tool(
-        "pdf_inspect",
-        "Inspect PDFs: info (metadata & page count), extract_text",
-        {
-            "action": {"type": "string", "enum": ["info", "extract_text"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "pdf_organize",
-        "Organize PDFs: merge, split, extract_pages, rotate",
-        {
-            "action": {"type": "string", "enum": ["merge", "split", "extract_pages", "rotate"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "pdf_optimize",
-        "Optimize & secure PDFs: compress, repair, protect (encrypt), unlock (decrypt)",
-        {
-            "action": {"type": "string", "enum": ["compress", "repair", "protect", "unlock"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "pdf_convert",
-        "Convert PDFs: pdf_to_images, images_to_pdf, office_to_pdf, create_from_text",
-        {
-            "action": {"type": "string", "enum": ["pdf_to_images", "images_to_pdf", "office_to_pdf", "create_from_text"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "pdf_batch",
-        "Execute multiple pdf_inspect/organize/optimize/convert steps in one MCP call",
-        {"steps": {"type": "array", "items": {"type": "object"}}},
-        ["steps"],
-    ),
+    {
+        "name": "pdf_status",
+        "description": "Check local PDF engines (gs, pdfunite, pdfseparate, pdftoppm, pdftotext, pdfinfo, magick, libreoffice)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "pdf_inspect",
+        "description": "Inspect PDFs: info (metadata & page count), extract_text",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "info",
+                        "extract_text"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "pdf_organize",
+        "description": "Organize PDFs: merge, split, extract_pages, rotate",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "merge",
+                        "split",
+                        "extract_pages",
+                        "rotate"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "pdf_optimize",
+        "description": "Optimize & secure PDFs: compress, repair, protect (encrypt), unlock (decrypt)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "compress",
+                        "repair",
+                        "protect",
+                        "unlock"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "pdf_convert",
+        "description": "Convert PDFs: pdf_to_images, images_to_pdf, office_to_pdf, create_from_text",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "pdf_to_images",
+                        "images_to_pdf",
+                        "office_to_pdf",
+                        "create_from_text"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "pdf_batch",
+        "description": "Execute multiple pdf_inspect/organize/optimize/convert steps in one MCP call",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            },
+            "required": [
+                "steps"
+            ]
+        }
+    }
 ]
 
 PROMPTS: list[dict[str, Any]] = [
